@@ -362,6 +362,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      # get-cmake needs unzip to extract Ninja on a cold cache.
+      - name: Install unzip for the Clang image
+        if: matrix.container == 'silkeh/clang:latest'
+        run: apt-get update && apt-get install -y --no-install-recommends unzip
       # The module test uses `import std;`, which needs CMake's experimental
       # import-std support. Its opt-in token is CMake-version-specific, so pin
       # CMake to the version whose token is set in tests/module_cpp20/CMakeLists.txt.
